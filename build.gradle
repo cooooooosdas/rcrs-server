@@ -401,6 +401,16 @@ task gmlEditor(type: JavaExec) {
   jvmArgs '-Dlog4j.log.dir=logs/log'
 }
 
+/* Start the kernel */
+task startKernel(type: JavaExec, dependsOn: classes) {
+  classpath = files('.')
+  classpath += sourceSets.main.runtimeClasspath
+  mainClass = 'kernel.StartKernel'
+  maxHeapSize = '4096m'
+  jvmArgs '-Dlog4j.log.dir=logs/log'
+  args '-c', 'maps/test/config/kernel.cfg', '--nogui'
+}
+
 /* Converter OSM to GML */
 task osm2gml(type: JavaExec) {
   classpath = files('.')
